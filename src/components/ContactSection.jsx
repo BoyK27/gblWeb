@@ -1,34 +1,32 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from "react";
 
 const INITIAL_FORM = {
-  fullName: '',
-  workEmail: '',
-  projectDetails: '',
+  fullName: "",
+  workEmail: "",
+  projectDetails: "",
 };
-
-const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || '').replace(
-  /\/+$/,
-  '',
-);
+const API_BASE_URL = (
+  import.meta.env.VITE_API_BASE_URL || "https://gblwebinfo.vercel.app"
+).replace(/\/+$/, "");
 const ENQUIRY_ENDPOINT = `${API_BASE_URL}/info/info`;
 
 function supportsUserInvalid() {
   return (
-    typeof CSS !== 'undefined' &&
-    typeof CSS.supports === 'function' &&
-    CSS.supports('selector(:user-invalid)')
+    typeof CSS !== "undefined" &&
+    typeof CSS.supports === "function" &&
+    CSS.supports("selector(:user-invalid)")
   );
 }
 
 function linkError(el, shown) {
   const errorId = el.dataset.error;
   if (!errorId) return;
-  const ids = (el.getAttribute('aria-describedby') || '')
+  const ids = (el.getAttribute("aria-describedby") || "")
     .split(/\s+/)
     .filter((id) => id && id !== errorId);
   if (shown) ids.push(errorId);
-  if (ids.length) el.setAttribute('aria-describedby', ids.join(' '));
-  else el.removeAttribute('aria-describedby');
+  if (ids.length) el.setAttribute("aria-describedby", ids.join(" "));
+  else el.removeAttribute("aria-describedby");
 }
 
 function syncFieldAria({
@@ -40,21 +38,21 @@ function syncFieldAria({
   announceTimerRef,
   setLiveError,
 }) {
-  if (!el?.matches?.('input, textarea')) return;
+  if (!el?.matches?.("input, textarea")) return;
 
   const invalid =
-    (supportsUserInvalid() && el.matches(':user-invalid')) ||
-    el.classList.contains('is-invalid-fallback');
+    (supportsUserInvalid() && el.matches(":user-invalid")) ||
+    el.classList.contains("is-invalid-fallback");
 
   if (invalid) {
     if (announce && !announced.has(el)) {
       const errorNode = document.getElementById(el.dataset.error);
       if (errorNode) {
-        const labelText = el.labels?.[0]?.textContent?.trim() || '';
-        const prefix = labelText ? `${labelText}: ` : '';
-        const message = errorNode.textContent.replace(/\s+/g, ' ').trim();
+        const labelText = el.labels?.[0]?.textContent?.trim() || "";
+        const prefix = labelText ? `${labelText}: ` : "";
+        const message = errorNode.textContent.replace(/\s+/g, " ").trim();
         clearTimeout(announceTimerRef.current);
-        setLiveError('');
+        setLiveError("");
         announcedFieldRef.current = el;
         announceTimerRef.current = setTimeout(() => {
           setLiveError(`${prefix}${message}`);
@@ -62,17 +60,17 @@ function syncFieldAria({
       }
       announced.add(el);
     }
-    el.setAttribute('aria-invalid', 'true');
+    el.setAttribute("aria-invalid", "true");
     linkError(el, true);
     flagged.add(el);
-  } else if (flagged.has(el) || el.getAttribute('aria-invalid') !== 'true') {
-    el.setAttribute('aria-invalid', 'false');
+  } else if (flagged.has(el) || el.getAttribute("aria-invalid") !== "true") {
+    el.setAttribute("aria-invalid", "false");
     linkError(el, false);
     flagged.delete(el);
     announced.delete(el);
     if (announcedFieldRef.current === el) {
       clearTimeout(announceTimerRef.current);
-      setLiveError('');
+      setLiveError("");
     }
   }
 }
@@ -94,9 +92,9 @@ export default function ContactSection() {
   const announcedFieldRef = useRef(null);
 
   const [formValues, setFormValues] = useState(INITIAL_FORM);
-  const [liveError, setLiveError] = useState('');
+  const [liveError, setLiveError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitError, setSubmitError] = useState('');
+  const [submitError, setSubmitError] = useState("");
   const [submittedEnquiry, setSubmittedEnquiry] = useState(null);
 
   useEffect(() => {
@@ -105,7 +103,7 @@ export default function ContactSection() {
 
     const flagged = flaggedRef.current;
     const announced = announcedRef.current;
-    form.querySelectorAll('input, textarea').forEach((el) =>
+    form.querySelectorAll("input, textarea").forEach((el) =>
       syncFieldAria({
         el,
         announce: false,
@@ -130,14 +128,17 @@ export default function ContactSection() {
   }, []);
 
   const updateFallbackClass = (el, eventType) => {
-    if (eventType === 'invalid') {
-      dirtyFallbackRef.current.set(el, { hasInteracted: true, hasBlurred: true });
-      el.classList.toggle('is-invalid-fallback', !el.validity.valid);
+    if (eventType === "invalid") {
+      dirtyFallbackRef.current.set(el, {
+        hasInteracted: true,
+        hasBlurred: true,
+      });
+      el.classList.toggle("is-invalid-fallback", !el.validity.valid);
       return;
     }
 
-    if (eventType === 'input' && el.classList.contains('is-invalid-fallback')) {
-      el.classList.toggle('is-invalid-fallback', !el.validity.valid);
+    if (eventType === "input" && el.classList.contains("is-invalid-fallback")) {
+      el.classList.toggle("is-invalid-fallback", !el.validity.valid);
     }
 
     if (supportsUserInvalid()) return;
@@ -147,17 +148,17 @@ export default function ContactSection() {
       hasBlurred: false,
     };
 
-    if (eventType === 'input') {
+    if (eventType === "input") {
       state.hasInteracted = true;
       dirtyFallbackRef.current.set(el, state);
       if (state.hasBlurred) {
-        el.classList.toggle('is-invalid-fallback', !el.validity.valid);
+        el.classList.toggle("is-invalid-fallback", !el.validity.valid);
       }
-    } else if (eventType === 'blur') {
+    } else if (eventType === "blur") {
       state.hasBlurred = true;
       dirtyFallbackRef.current.set(el, state);
       if (state.hasInteracted) {
-        el.classList.toggle('is-invalid-fallback', !el.validity.valid);
+        el.classList.toggle("is-invalid-fallback", !el.validity.valid);
       }
     }
   };
@@ -165,8 +166,8 @@ export default function ContactSection() {
   const handleFieldChange = (event) => {
     const { name, value } = event.target;
     setFormValues((prev) => ({ ...prev, [name]: value }));
-    if (submitError) setSubmitError('');
-    updateFallbackClass(event.target, 'input');
+    if (submitError) setSubmitError("");
+    updateFallbackClass(event.target, "input");
     syncFieldAria({
       el: event.target,
       announce: false,
@@ -179,7 +180,7 @@ export default function ContactSection() {
   };
 
   const handleFieldBlur = (event) => {
-    updateFallbackClass(event.target, 'blur');
+    updateFallbackClass(event.target, "blur");
     syncFieldAria({
       el: event.target,
       announce: true,
@@ -194,7 +195,7 @@ export default function ContactSection() {
   const handleFieldInvalid = (event) => {
     event.preventDefault();
     const target = event.target;
-    updateFallbackClass(target, 'invalid');
+    updateFallbackClass(target, "invalid");
     announcedRef.current.add(target);
     syncFieldAria({
       el: target,
@@ -208,7 +209,7 @@ export default function ContactSection() {
 
     const form = formRef.current;
     if (!form) return;
-    const firstInvalid = form.querySelector(':invalid');
+    const firstInvalid = form.querySelector(":invalid");
     if (firstInvalid === target) {
       firstInvalid.focus();
     }
@@ -222,7 +223,7 @@ export default function ContactSection() {
     if (!form) return;
 
     if (!form.checkValidity()) {
-      const firstInvalid = form.querySelector(':invalid');
+      const firstInvalid = form.querySelector(":invalid");
       if (firstInvalid) firstInvalid.focus();
       return;
     }
@@ -234,7 +235,7 @@ export default function ContactSection() {
     };
 
     if (!payload.name || !payload.email || !payload.message) {
-      setSubmitError('Please fill in your name, email, and project details.');
+      setSubmitError("Please fill in your name, email, and project details.");
       requestAnimationFrame(() => errorBannerRef.current?.focus());
       return;
     }
@@ -244,13 +245,13 @@ export default function ContactSection() {
     abortControllerRef.current = controller;
 
     setIsSubmitting(true);
-    setSubmitError('');
+    setSubmitError("");
 
     try {
       const response = await fetch(ENQUIRY_ENDPOINT, {
-        method: 'POST',
+        method: "POST",
         headers: {
-          'Content-Type': 'application/json',
+          "Content-Type": "application/json",
         },
         body: JSON.stringify(payload),
         signal: controller.signal,
@@ -266,12 +267,12 @@ export default function ContactSection() {
       if (!response.ok) {
         const gatewayError =
           response.status >= 502 && response.status <= 504
-            ? `Cannot reach the backend server (${response.status} ${response.statusText || 'Bad Gateway'}). Make sure the server is running and try again.`
+            ? `Cannot reach the backend server (${response.status} ${response.statusText || "Bad Gateway"}). Make sure the server is running and try again.`
             : null;
         const message =
           data?.message ||
           gatewayError ||
-          'Unable to send your enquiry right now. Please try again.';
+          "Unable to send your enquiry right now. Please try again.";
         setSubmitError(message);
         requestAnimationFrame(() => errorBannerRef.current?.focus());
         return;
@@ -281,13 +282,13 @@ export default function ContactSection() {
         fullName: payload.name,
         workEmail: payload.email,
         message:
-          data?.message || 'Information received and emailed successfully.',
+          data?.message || "Information received and emailed successfully.",
       });
       requestAnimationFrame(() => statusRef.current?.focus());
     } catch (error) {
-      if (error?.name === 'AbortError') return;
+      if (error?.name === "AbortError") return;
       setSubmitError(
-        'Could not reach the server. Please check that the backend is running and try again.',
+        "Could not reach the server. Please check that the backend is running and try again.",
       );
       requestAnimationFrame(() => errorBannerRef.current?.focus());
     } finally {
@@ -301,8 +302,8 @@ export default function ContactSection() {
   const handleReset = () => {
     setSubmittedEnquiry(null);
     setFormValues(INITIAL_FORM);
-    setSubmitError('');
-    setLiveError('');
+    setSubmitError("");
+    setLiveError("");
     flaggedRef.current = new WeakSet();
     announcedRef.current = new WeakSet();
     dirtyFallbackRef.current = new WeakMap();
@@ -345,7 +346,7 @@ export default function ContactSection() {
                 Enquiry sent for {submittedEnquiry.fullName}
               </p>
               <p className="enquiry-status__body">
-                {submittedEnquiry.message} We will reply to{' '}
+                {submittedEnquiry.message} We will reply to{" "}
                 {submittedEnquiry.workEmail}.
               </p>
               <div className="enquiry-status__actions">
@@ -424,8 +425,7 @@ export default function ContactSection() {
                     onBlur={handleFieldBlur}
                   />
                   <p id="enquiry-email-error" className="field-error">
-                    Error: Enter an email address in the format
-                    you@company.com.
+                    Error: Enter an email address in the format you@company.com.
                   </p>
                 </div>
               </div>
@@ -455,7 +455,7 @@ export default function ContactSection() {
                 className="btn btn--primary btn--compact"
                 disabled={isSubmitting}
               >
-                {isSubmitting ? 'Sending enquiry…' : 'Send enquiry'}{' '}
+                {isSubmitting ? "Sending enquiry…" : "Send enquiry"}{" "}
                 {!isSubmitting ? <span aria-hidden="true">↗</span> : null}
               </button>
             </form>
