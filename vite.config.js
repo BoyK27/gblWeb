@@ -3,7 +3,7 @@ import path from 'node:path'
 import react from '@vitejs/plugin-react'
 import { defineConfig, loadEnv } from 'vite'
 
-const DEFAULT_SITE_URL = 'https://gbltechspace.com'
+const DEFAULT_SITE_URL = 'https://gbltech.gbl-store.com'
 
 const STATIC_CRAWLER_FILES = {
   '/robots.txt': 'text/plain; charset=utf-8',

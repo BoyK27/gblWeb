@@ -2,8 +2,8 @@
 
 > Cameroon-based technology company building custom software, modernising IT infrastructure, supplying workplace hardware and software licensing, and empowering teams with practical technology education across Africa and beyond.
 
-- Canonical site: https://gbltechspace.com/
-- Sitemap: https://gbltechspace.com/sitemap.xml
+- Canonical site: https://gbltech.gbl-store.com/
+- Sitemap: https://gbltech.gbl-store.com/sitemap.xml
 
 ## Core Services
 
@@ -27,10 +27,10 @@
 
 ## Sections
 
-- [About](https://gbltechspace.com/#about)
-- [Services](https://gbltechspace.com/#services)
-- [Projects](https://gbltechspace.com/#projects)
-- [Testimonials](https://gbltechspace.com/#testimonials)
-- [GBL Store](https://gbltechspace.com/#store)
-- [Insights](https://gbltechspace.com/#insights)
-- [Contact](https://gbltechspace.com/#contact)
+- [About](https://gbltech.gbl-store.com/#about)
+- [Services](https://gbltech.gbl-store.com/#services)
+- [Projects](https://gbltech.gbl-store.com/#projects)
+- [Testimonials](https://gbltech.gbl-store.com/#testimonials)
+- [GBL Store](https://gbltech.gbl-store.com/#store)
+- [Insights](https://gbltech.gbl-store.com/#insights)
+- [Contact](https://gbltech.gbl-store.com/#contact)
