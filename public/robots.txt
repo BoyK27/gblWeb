@@ -1,0 +1,88 @@
+# Robots policy for search engines and AI crawlers
+# Site: https://gbltechspace.com
+
+User-agent: Googlebot
+Allow: /
+Disallow: /info/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /info/
+
+User-agent: Bingbot
+Allow: /
+Disallow: /info/
+
+User-agent: GPTBot
+Allow: /
+Disallow: /info/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /info/
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /info/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /info/
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /info/
+
+User-agent: Claude-User
+Allow: /
+Disallow: /info/
+
+User-agent: anthropic-ai
+Allow: /
+Disallow: /info/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /info/
+
+User-agent: Perplexity-User
+Allow: /
+Disallow: /info/
+
+User-agent: Applebot
+Allow: /
+Disallow: /info/
+
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /info/
+
+User-agent: DuckDuckBot
+Allow: /
+Disallow: /info/
+
+User-agent: DuckAssistBot
+Allow: /
+Disallow: /info/
+
+User-agent: Meta-ExternalAgent
+Allow: /
+Disallow: /info/
+
+User-agent: Amazonbot
+Allow: /
+Disallow: /info/
+
+User-agent: CCBot
+Allow: /
+Disallow: /info/
+
+User-agent: cohere-ai
+Allow: /
+Disallow: /info/
+
+User-agent: *
+Allow: /
+Disallow: /info/
+
+Sitemap: https://gbltechspace.com/sitemap.xml

@@ -1,0 +1,36 @@
+# GBL TECH SPACE
+
+> Cameroon-based technology company building custom software, modernising IT infrastructure, supplying workplace hardware and software licensing, and empowering teams with practical technology education across Africa and beyond.
+
+- Canonical site: https://gbltechspace.com/
+- Sitemap: https://gbltechspace.com/sitemap.xml
+
+## Core Services
+
+- **Software Development & Engineering**: Custom web and mobile applications, APIs and integrations built to grow with your organisation.
+- **IT & Digital Transformation**: Modernise infrastructure, simplify how teams work and connect the systems you already rely on.
+- **Technology & Innovation**: Test a new idea with discovery, rapid prototyping and a clear path from concept to delivery.
+- **Technology Products & Commerce (GBL Store)**: Workplace devices, IT infrastructure (networking, storage, power), and software & licensing tailored to team workflows and budgets.
+- **Technology Education & Empowerment**: Practical technical skills through hands-on learning, mentorship and team enablement.
+
+## Concept Projects
+
+- **Operations portal** (Software Engineering): Bringing inventory, requests and reporting into one workspace.
+- **Connected operations** (Digital Transformation): Connecting scattered tools and automating handoffs between teams.
+- **Digital skills hub** (Education): Delivering practical technology learning and tracking progress.
+
+## Insights
+
+- **When to build custom software**: Map where off-the-shelf tools break down and build where workflow or integration needs require it.
+- **Modernising without a big-bang rollout**: Choose one workflow, agree on measurable improvements and migrate in stages.
+- **Choosing technology that lasts**: Evaluate support, compatibility and replacement cycles beyond initial purchase price.
+
+## Sections
+
+- [About](https://gbltechspace.com/#about)
+- [Services](https://gbltechspace.com/#services)
+- [Projects](https://gbltechspace.com/#projects)
+- [Testimonials](https://gbltechspace.com/#testimonials)
+- [GBL Store](https://gbltechspace.com/#store)
+- [Insights](https://gbltechspace.com/#insights)
+- [Contact](https://gbltechspace.com/#contact)

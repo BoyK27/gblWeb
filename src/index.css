@@ -1,0 +1,190 @@
+@layer reset, tokens, base, components, utilities;
+
+@layer reset {
+  html {
+    box-sizing: border-box;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+  }
+
+  h1,
+  h2,
+  h3,
+  p,
+  ul,
+  ol,
+  figure {
+    margin: 0;
+    padding: 0;
+  }
+
+  ul,
+  ol {
+    list-style: none;
+  }
+
+  button,
+  input,
+  textarea {
+    font: inherit;
+    color: inherit;
+    box-sizing: border-box;
+  }
+
+  img,
+  picture,
+  svg {
+    display: block;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+}
+
+@layer tokens {
+  :root {
+    --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+    /* Surfaces */
+    --surface-white: #ffffff;
+    --surface-mint: #f3f8f7;
+    --surface-ice: #eaf3f7;
+    --surface-navy: #102a36;
+    --surface-deep-navy: #091e29;
+    --surface-forest: #0d504b;
+    --surface-input: #f8fbfa;
+
+    /* Project card diagram grounds */
+    --diagram-ops-bg: #cfe9e5;
+    --diagram-workflow-bg: #d8e7f4;
+    --diagram-skills-bg: #ddf0ed;
+
+    /* Ink */
+    --ink-primary: #142a33;
+    --ink-hero: #102a36;
+    --ink-body: #49616a;
+    --ink-white: #ffffff;
+    --ink-dark-muted: #c0d4db;
+    --ink-forest-muted: #d5ece7;
+    --ink-footer-muted: #bcd2d9;
+    --ink-diagram-muted: #b8d2dc;
+
+    /* Brand accents */
+    --accent-teal: #006d60;
+    --accent-teal-hover: #00584d;
+    --accent-mint: #84e8d0;
+    --accent-mint-hover: #9cf0dc;
+    --accent-mint-diagram: #80e3cc;
+
+    /* Rules & borders */
+    --rule-light: #d8e6e4;
+    --rule-card: #d4e5e3;
+    --rule-testimonial: #d0e3e6;
+    --rule-input: #bacfcb;
+    --rule-btn-outline: #a7bfbd;
+    --rule-ctrl: #a9c5c2;
+    --rule-insight: #4b9b91;
+    --rule-dark: #45606c;
+    --rule-forest: #4a8981;
+    --rule-footer: #36515b;
+
+    /* Feedback */
+    --error-ink: #b3261e;
+    --error-bg: #fce8e6;
+    --success-bg: #e7f4f1;
+    --success-border: #8ec5bc;
+
+    /* Layout & focus */
+    --content-max: 81rem;
+    --gutter: 1.375rem;
+    --header-height: 6.75rem;
+    --focus-light: #005a4f;
+    --focus-dark: #84e8d0;
+
+    @media (min-width: 48rem) {
+      --gutter: 2.375rem;
+      --header-height: 6.875rem;
+    }
+
+    @media (min-width: 64rem) {
+      --gutter: clamp(2.375rem, 5vw, 4.5rem);
+      --header-height: 5.0625rem;
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-padding-top: var(--header-height);
+  }
+
+  body {
+    font-family: var(--font-sans);
+    color: var(--ink-primary);
+    background-color: var(--surface-white);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+    overflow-wrap: break-word;
+  }
+
+  :where(a:any-link, button, input, textarea, [tabindex]):focus-visible {
+    outline: 3px solid var(--focus-light);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-contrast: more) {
+    :root {
+      --rule-input: #6f8985;
+      --rule-btn-outline: #5d7c79;
+      --rule-ctrl: #5d7c79;
+    }
+  }
+}
+
+@layer utilities {
+  .visually-hidden:where(:not(:focus-within, :active)) {
+    position: absolute !important;
+    clip-path: inset(50%) !important;
+    overflow: hidden !important;
+    width: 1px !important;
+    height: 1px !important;
+    margin: -1px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    white-space: nowrap !important;
+  }
+
+  .skip-link:focus-visible {
+    position: fixed;
+    inset-block-start: 0.75rem;
+    inset-inline-start: 0.75rem;
+    z-index: 1000;
+    padding: 0.625rem 1rem;
+    border-radius: 0.3125rem;
+    background-color: var(--accent-teal);
+    color: var(--ink-white);
+    font-weight: 600;
+    font-size: 0.875rem;
+    outline: 3px solid var(--ink-hero);
+    outline-offset: 2px;
+  }
+}
